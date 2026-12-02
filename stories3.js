@@ -104,12 +104,12 @@ STORIES.push(
  "A week later the group that tested themselves remembered much more, even though rereading had felt more effective at the time.",
  "Pulling information out of your memory strengthens it. Flashcards and quizzes work better than highlighting."],
  lesson:'Do not just reread. Close the book and try to remember. The effort is what makes it stick.'},
-{id:'lego', cat:'builders', emoji:'🧱', title:'Ole Kirk Christiansen', blurb:'A village carpenter and a toy that clicks.', ch:[
+{id:'lego', cat:'builders', emoji:'🪵', title:'Ole Kirk Christiansen', blurb:'A village carpenter who would not cut corners.', ch:[
  "Ole Kirk Christiansen was a carpenter in the small Danish village of Billund. In the 1930s, hard times left him with little work.",
- "He began making wooden toys. In 1934 he named his company LEGO, from the Danish words for play well.",
+ "To keep going, he began making wooden toys: yo-yos, cars and ducks on wheels for the children of the village.",
  "When his son saved money by giving toy ducks fewer coats of varnish, Ole sent him back to fix them. His motto was: only the best is good enough.",
- "A fire destroyed his workshop in 1942. He rebuilt it, and a few years later began making plastic bricks that clicked together.",
- "In 1958 the brick got tubes inside so that it held firmly. Bricks made then still fit bricks made today."],
+ "A fire destroyed his workshop in 1942. He could have given up. Instead he rebuilt it, bigger than before.",
+ "His small workshop in Billund grew into one of the biggest toy makers in the world, still owned by his family."],
  lesson:'Quality is a habit. Do it properly even when nobody is checking.'},
 {id:'ahtisaari', cat:'heroes', emoji:'🤝', title:'Martti Ahtisaari', blurb:'A refugee boy who made peace his job.', ch:[
  "Martti Ahtisaari was born in Viipuri. When he was a small child, his family had to leave their home as Finland lost the city in war.",
