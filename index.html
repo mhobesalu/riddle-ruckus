@@ -1045,8 +1045,8 @@ const ANDROID=NATIVE?window.Capacitor.getPlatform()==='android':/Android/i.test(
 const WEBSITE=!NATIVE&&/(^|\.)github\.io$|sildpartners\.com$/.test(location.hostname); // public free demo
 const TESTMODE=!NATIVE&&!WEBSITE; // prototype link: unlock button is free
 // Set these once the apps are live:
-const APP_STORE_URL='';
-const PLAY_URL='';
+const APP_STORE_URL='https://apps.apple.com/app/id6837319908';
+const PLAY_URL='https://play.google.com/store/apps/details?id=ee.silgrowth.riddleruckus';
 const MM_URL='https://mhobesalu.github.io/mischief-motive/'; // Mischief & Motive (swap for store links when live)
 const STORE_NAME=ANDROID?'Google Play':'the App Store';
 const STORE_LINK=ANDROID?PLAY_URL:APP_STORE_URL;
@@ -1058,8 +1058,11 @@ const shop={call:m=>window.Capacitor.nativePromise('Store',m,{}),
   if(!priceText){try{const r=await shop.call('getProduct');priceText=r.price||''}catch(e){}}}};
 if(NATIVE){shop.refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)shop.refresh()});
  try{const St=window.Capacitor.registerPlugin('Store');St.addListener('entitlement',r=>shop.set(r.unlocked))}catch(e){}}
+// Ask for a rating rarely: at 5, 20 and 60 solved stories, and never twice within ~4 months.
 function maybeAskReview(){if(!NATIVE)return;const n=Object.keys(S.solved).length;S.asks=S.asks||[];
- for(const at of [5,20,60])if(n>=at&&!S.asks.includes(at)){S.asks.push(at);save();setTimeout(()=>shop.call('requestReview').catch(()=>{}),1500);break}}
+ if(S.asks.length&&!S.lastAsk){S.lastAsk=Date.now();save()}
+ if(Date.now()-(S.lastAsk||0)<120*864e5)return;
+ for(const at of [5,20,60])if(n>=at&&!S.asks.includes(at)){S.asks.push(at);S.lastAsk=Date.now();save();setTimeout(()=>shop.call('requestReview').catch(()=>{}),1500);break}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
