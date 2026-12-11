@@ -41,6 +41,23 @@ jobs:
                "key": os.environ["ASC_PRIVATE_KEY"], "in_house": False}
           json.dump(d, open(os.path.join(os.environ["RUNNER_TEMP"], "keys", "api.json"), "w"))
           PY
+      - name: Fill extra locales from en-US
+        run: |
+          python3 - <<'PY'
+          import os
+          M = 'fastlane/metadata'; I = 'fastlane/locale-intros'
+          en = lambda f: open(os.path.join(M, 'en-US', f), encoding='utf-8').read()
+          for loc in sorted(os.listdir(M)):
+              d = os.path.join(M, loc)
+              if loc == 'en-US' or not os.path.isdir(d) or not os.path.exists(os.path.join(d, 'keywords.txt')):
+                  continue
+              intro_p = os.path.join(I, loc + '.txt')
+              intro = open(intro_p, encoding='utf-8').read().strip() if os.path.exists(intro_p) else ''
+              open(os.path.join(d, 'description.txt'), 'w', encoding='utf-8').write((intro + '\n\n' if intro else '') + en('description.txt'))
+              for f in ('release_notes.txt', 'promotional_text.txt'):
+                  open(os.path.join(d, f), 'w', encoding='utf-8').write(en(f))
+              print('filled', loc)
+          PY
       - name: Upload texts and screenshots
         env:
           VERSION: ${{ github.event.inputs.version }}
