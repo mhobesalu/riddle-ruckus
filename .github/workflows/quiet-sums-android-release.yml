@@ -14,6 +14,10 @@ on:
         description: 'Version shown in Google Play (e.g. 1.0, 1.1)'
         required: true
         default: '1.0'
+      track:
+        description: 'Google Play track for the draft release (internal or production)'
+        required: true
+        default: 'internal'
       notes:
         description: "What's new (English, shown in Google Play)"
         required: false
@@ -23,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      HAS_PLAY_KEY: 'false' # first Quiet Sums upload is done by hand in Play Console
+      HAS_PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,7 +82,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ee.silgrowth.quietsums
           releaseFiles: native/android/app/build/outputs/bundle/release/app-release.aab
-          track: production
+          track: ${{ github.event.inputs.track }}
           status: draft
           releaseName: ${{ github.run_number }} (${{ github.event.inputs.version }})
           whatsNewDirectory: ${{ github.event.inputs.notes != '' && 'whatsnew' || '' }}
