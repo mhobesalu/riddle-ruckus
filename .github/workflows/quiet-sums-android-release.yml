@@ -15,9 +15,13 @@ on:
         required: true
         default: '1.0'
       track:
-        description: 'Google Play track for the draft release (internal or production)'
+        description: 'Google Play track for the draft release (internal or production, or none to skip the upload)'
         required: true
         default: 'internal'
+      print_aab:
+        description: 'Also print the .aab as base64 text in the log (yes/no), for a manual first upload in Play Console'
+        required: false
+        default: 'no'
       notes:
         description: "What's new (English, shown in Google Play)"
         required: false
@@ -68,6 +72,11 @@ jobs:
         with:
           name: quiet-sums-${{ github.event.inputs.version }}-${{ github.run_number }}
           path: native/android/app/build/outputs/bundle/release/app-release.aab
+      - name: Print the .aab as base64 text
+        if: github.event.inputs.print_aab == 'yes'
+        run: |
+          echo "AAB-SHA256 $(sha256sum native/android/app/build/outputs/bundle/release/app-release.aab | cut -d' ' -f1)"
+          base64 -w0 native/android/app/build/outputs/bundle/release/app-release.aab | fold -w 50000 | sed 's/^/AAB64 /'
       - name: Write release notes
         if: env.HAS_PLAY_KEY == 'true' && github.event.inputs.notes != ''
         env:
@@ -76,7 +85,7 @@ jobs:
           mkdir -p whatsnew
           printf '%s' "$NOTES" > whatsnew/whatsnew-en-US
       - name: Upload to Google Play (draft Production release)
-        if: env.HAS_PLAY_KEY == 'true'
+        if: env.HAS_PLAY_KEY == 'true' && github.event.inputs.track != 'none'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
