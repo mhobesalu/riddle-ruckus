@@ -76,3 +76,5 @@ STORIES.push(
  lesson:'Peaceful crowds can make force useless.'},
 );
 FREE_IDS.push('blakely','singing');
+// 16.12.2026: 10 free stories, one from every collection
+FREE_IDS.push('eratosthenes','kanakuri','hudson','mhenson','vivaldi');
