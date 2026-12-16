@@ -52,7 +52,7 @@ How it plays:
 • Hints and a mistake check when you are stuck
 • No timer, no pressure, no ads, no account, no data collected
 
-Free stories to start. Unlock every story, including new ones, with one payment. No subscription.
+10 free stories to start, plus a free story every day. Unlock every story, including new ones, with one small payment. No subscription.
 
 From the makers of Mischief & Motive.
 
