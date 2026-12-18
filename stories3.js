@@ -188,13 +188,13 @@ STORIES.push(
  "In the evenings she wrote plays about the hard lives of women and workers. They shocked audiences and started fierce debates.",
  "Her home became a meeting place for writers. Today Finland raises its flags on her birthday, 19 March, as the Day of Equality."],
  lesson:'Use your voice, even when life is busy. Your story can change how others think.'},
-{id:'bernerslee', cat:'science', emoji:'🌐', title:'Tim Berners-Lee', blurb:'The greatest gift ever given away.', ch:[
- "In 1989 Tim Berners-Lee worked at CERN, a physics lab in Switzerland. Scientists there struggled to share information between computers.",
- "He wrote a proposal for a system of linked pages. His boss wrote on it: vague but exciting.",
- "By the end of 1990 he had built the first web browser, the first web server and the first website, on a NeXT computer.",
- "He could have patented it and become extremely rich. Instead, in 1993 CERN made the technology free for anyone to use.",
- "At the London 2012 Olympics he typed a message seen around the world: This is for everyone."],
- lesson:'The biggest gifts are often the ones you give away freely.'},
+{id:'maalin', cat:'science', emoji:'💉', title:'Ali Maow Maalin', blurb:'The last person to catch smallpox the natural way.', ch:[
+ "Smallpox was a terrible disease that killed millions of people for thousands of years. In the 1960s the world began a huge campaign to vaccinate everyone against it.",
+ "Ali Maow Maalin was a hospital cook in Merca, Somalia. In October 1977 he caught smallpox. He had not been vaccinated, because he was afraid of the needle.",
+ "Health workers kept him apart and vaccinated everyone he had met. Nobody else caught it, and Ali got better. He was the last person in the world to catch smallpox naturally.",
+ "Ali never forgot how lucky he was. He joined health teams and helped vaccinate children against polio, so that other families would be spared a disease like his.",
+ "In 1980 the World Health Organization announced that smallpox was gone from the Earth, the first human disease ever wiped out on purpose."],
+ lesson:'Finishing a big job takes everybody, down to the very last person.'},
 {id:'dangote', cat:'builders', emoji:'🏗️', title:'Aliko Dangote', blurb:'From sweets in the schoolyard to building factories.', ch:[
  "As a boy in Kano, Nigeria, Aliko Dangote bought boxes of sweets and sold them to his classmates for a small profit.",
  "At about 20 he borrowed money from his uncle to start trading goods like cement, sugar and rice.",
