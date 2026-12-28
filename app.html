@@ -172,7 +172,7 @@ $('#help').onclick=showHelp;
 function render(){
  closeOv();document.body.classList.remove('play');const kb=$('.kb');if(kb)kb.remove();
  const h=location.hash||'#/';let m;
- if((m=h.match(/^#\/p\/(\w+)\/(\d)$/))&&byId(m[1])){if(!canPlay(m[1])){go('#/s/'+m[1]);return}keep(m[1]);return renderPuzzle(m[1],+m[2])}
+ if((m=h.match(/^#\/p\/(\w+)\/(\d)$/))&&byId(m[1])){if(!canPlay(m[1])&&m[2]!=='0'){go('#/s/'+m[1]);return}keep(m[1]);return renderPuzzle(m[1],+m[2])}
  if((m=h.match(/^#\/s\/(\w+)$/))&&byId(m[1]))return renderStory(m[1]);
  renderHome();
 }
@@ -197,7 +197,7 @@ function renderHome(){
  if(nu){const started=doneCount(nu.st)>0;h+=`<button class="card next" data-go="#/p/${nu.st.id}/${nu.i}"><span class="big">${E(nu.st)}</span><span><span class="lbl">${started?'Next up':'Start here'}</span><br><b>${esc(T(nu.st))}</b><br><span class="sub">Chapter ${nu.i+1} of ${nu.st.ch.length}</span></span></button>`}
  else if(cc&&STORIES.some(x=>x.cat===cc&&!canPlay(x.id)))h+=`<div class="card"><b>You finished the free stories in this collection!</b><p class="sub" style="margin:4px 0 10px">Unlock every story for one small price, or pick another collection above.</p><button class="btn" data-pay>See all stories</button></div>`;
  else if(cc)h+=`<div class="card"><b>🎉 You finished this collection!</b><p class="sub" style="margin:4px 0 0">Pick another one above. More stories are on the way.</p></div>`;
- else if(!S.unlocked)h+=`<div class="card"><b>You finished all the free stories!</b><p class="sub" style="margin:4px 0 10px">Unlock every story for one small price.</p><button class="btn" data-pay>See all stories</button></div>`;
+ else if(!S.unlocked)h+=`<div class="card"><b>You finished all the free stories!</b><p class="sub" style="margin:4px 0 10px">Unlock every story for one small price. Or tap any 🔒 story to play its first chapter free.</p><button class="btn" data-pay>See all stories</button></div>`;
  for(const cat of CATS.filter(c=>!cc||c.id===cc)){h+=`<h2>${esc(cat.title)}</h2><p class="sub" style="margin-top:-4px">${esc(cat.sub)}</p>`;
  for(const st of STORIES.filter(x=>x.cat===cat.id)){const n=doneCount(st),lk=!canPlay(st.id);
   h+=`<button class="card story" data-go="#/s/${st.id}"><span class="em">${E(st)}</span><span><span class="t">${esc(T(st))}</span><br><span class="b">${esc(st.blurb)}</span><span class="dots">${st.ch.map((_,i)=>`<i class="${S.solved[pid(st.id,i)]?'on':''}"></i>`).join('')}</span></span>${lk?'<span class="lock">🔒</span>':(st.id===DAILY&&!S.unlocked&&!isFree(st.id)&&!S.kept.includes(st.id))?'<span class="lock">🎁</span>':(n===st.ch.length?'<span class="lock">✅</span>':'')}</button>`}
@@ -210,7 +210,11 @@ function renderHome(){
 function renderStory(id){
  const st=byId(id),lk=!canPlay(id);$('#back').hidden=false;$('#ttl').textContent=T(st);window.scrollTo(0,0);
  let h=`<h1>${E(st)} ${esc(T(st))}</h1><p class="sub">${esc(st.blurb)}</p>`;
- if(lk){h+=`<div class="card"><b>🔒 This story is part of the full collection.</b><p class="sub" style="margin:4px 0 10px">One payment unlocks every story, including new ones we add later.</p><button class="btn" data-pay>Unlock all stories</button></div>`;app.innerHTML=h;bind();return}
+ if(lk){const c1=!!S.solved[pid(id,0)];
+  h+=c1?`<div class="card chap done"><span class="lbl" style="color:var(--good)">Chapter 1 · free preview</span><p class="reveal" style="margin:6px 0 0">${esc(st.ch[0])}</p></div>`
+   :`<button class="card chap todo" data-go="#/p/${id}/0"><span class="lbl">Chapter 1 · free preview</span><br><b>Tap to crack the code and find out who it is</b></button>`;
+  h+=`<div class="card"><b>🔒 Chapters 2 to ${st.ch.length}${c1?': what happened next?':''}</b><p class="sub" style="margin:4px 0 10px">One small payment unlocks the rest of this story and every other one (${STORIES.length} and counting), with new ones every Friday.</p><button class="btn" data-pay>Unlock all stories${priceText?' · '+esc(priceText):''}</button></div>`;
+  app.innerHTML=h;bind();return}
  if(id===DAILY&&!S.unlocked&&!isFree(id)&&!S.kept.includes(id))h+=`<div class="card"><b>🎁 Today's free story</b><p class="sub" style="margin:4px 0 0">Start it today and it stays yours, even after today.</p></div>`;
  const n=doneCount(st);
  st.ch.forEach((t,i)=>{
@@ -322,8 +326,10 @@ function win(){
   h+=last?st.ch.map(t=>`<p>${esc(t)}</p>`).join(''):`<p>${esc(st.ch[i])}</p>`;
   if(last&&st.lesson)h+=`<p><b>Lesson:</b> ${esc(st.lesson)}</p>`;
   h+=`</div><div class="row">`;
-  if(!last)h+=`<button class="btn" data-go="#/p/${st.id}/${i+1}">Next chapter →</button><button class="btn ghost" data-go="#/s/${st.id}">Story so far</button>`;
-  else{const nx=nextUp();h+=nx?`<button class="btn" data-go="#/p/${nx.st.id}/${nx.i}">Next story</button>`:(!S.unlocked?`<button class="btn" data-pay>Get more stories</button>`:'');h+=`<button class="btn ghost" data-go="#/">All stories</button>`}
+  if(!last&&!canPlay(st.id)){h+=`</div><p style="margin:10px 0 0"><b>Want to know what happened next?</b> ${st.ch.length-1} more chapters, plus every other story, for one small payment.</p><div class="row"><button class="btn" data-pay>Unlock all stories${priceText?' · '+esc(priceText):''}</button><button class="btn ghost" data-go="#/">Not now</button>`}
+  else if(!last)h+=`<button class="btn" data-go="#/p/${st.id}/${i+1}">Next chapter →</button><button class="btn ghost" data-go="#/s/${st.id}">Story so far</button>`;
+  else{const nx=nextUp();h+=nx?`<button class="btn" data-go="#/p/${nx.st.id}/${nx.i}">Next story</button>`:(!S.unlocked?`<button class="btn" data-pay>Get more stories</button>`:'');h+=`<button class="btn ghost" data-go="#/">All stories</button>`;
+   if(!S.unlocked&&nx){const done=STORIES.filter(x=>doneCount(x)===x.ch.length).length;h+=`</div><p class="sub" style="margin:12px 0 0;text-align:center">You've finished ${done} of ${STORIES.length} stories. <button data-pay style="background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline">Unlock them all${priceText?' for '+esc(priceText):''}</button>, one time, no ads.</p><div>`}}
   h+=`</div></div>`;openOv(h);
  },700);
 }
@@ -349,7 +355,8 @@ function showHelp(){openOv(`<div class="sheet"><h3>How to play</h3>
 <div class="row"><button class="btn" data-close>Got it</button></div></div>`)}
 function showPay(){
  if(S.unlocked){openOv(`<div class="sheet"><h3>All stories unlocked</h3><p>Thank you! Every story is yours, including new ones we add.</p><div class="row"><button class="btn" data-close>OK</button></div></div>`);return}
- const perks=`<ul class="ticks"><li>All ${STORIES.length} stories now, plus every new story we add</li><li>No more waiting for the free story of the day</li><li>No ads, ever</li><li>No subscription</li></ul>`;
+ const tease=STORIES.filter(x=>!canPlay(x.id)&&!known(x)).sort(()=>Math.random()-.5).slice(0,3);
+ const perks=`${tease.length?`<p class="sub" style="margin:0 0 6px">Waiting for you:</p><ul class="ticks">${tease.map(x=>`<li>❔ ${esc(x.blurb)}</li>`).join('')}</ul>`:''}<ul class="ticks"><li>All ${STORIES.length} stories now, plus 14 new every Friday</li><li>No more waiting for the free story of the day</li><li>No ads, ever</li><li>No subscription</li></ul>`;
  if(WEBSITE){const o=openOv(`<div class="sheet"><h3>Get the full app</h3><p>This free demo has ${FREE_IDS.length} stories, plus a free story every day. The app for iPhone and Android has all of them, for one small payment.</p>${perks}
 <div class="row">${STORE_LINK?`<a class="btn" style="text-decoration:none" href="${STORE_LINK}" target="_blank" rel="noopener">Get the full app</a>`:`<button class="btn" disabled>Coming soon to ${STORE_NAME}</button>`}<button class="btn ghost" data-close>Not now</button></div></div>`);return}
  const price=NATIVE?priceText:'$2.99';
